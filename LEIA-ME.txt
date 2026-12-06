@@ -1,0 +1,16 @@
+NULL AI — INTERFACE INICIAL
+
+Abra o arquivo index.html no navegador para testar a interface.
+
+O que já funciona:
+- Layout responsivo com barra lateral.
+- Criar novas conversas.
+- Histórico local salvo neste navegador.
+- Excluir conversas.
+- Campo de mensagem e sugestões iniciais.
+- Janelas de perfil e configurações.
+
+Importante:
+As respostas ainda são demonstrativas. Não há login, sincronização entre dispositivos
+ou conexão com a API da OpenAI nesta versão. A próxima etapa é integrar o frontend
+ao backend com a chave de API guardada exclusivamente no servidor.

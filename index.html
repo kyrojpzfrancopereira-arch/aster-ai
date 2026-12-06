@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10120f">
+<title>NULL AI</title>
+<style>
+:root{color-scheme:dark;--bg:#10120f;--side:#151813;--panel:#1b2019;--panel2:#20271d;--line:#2a3327;--text:#f0f3eb;--muted:#9ba494;--accent:#b7f36b;--accent2:#d3ff9b;--danger:#ff817b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh;display:flex;overflow:hidden}
+.sidebar{width:276px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:17px 13px;transition:transform .22s ease}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 22px}.logo{width:34px;height:34px;border:1px solid #506b36;background:linear-gradient(145deg,#27371c,#151c10);border-radius:11px;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:19px}.brand-name{font-weight:750;letter-spacing:.12em;font-size:14px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:1px}
+.new-chat{height:43px;border:1px solid #425735;background:#202b19;border-radius:12px;text-align:left;padding:0 13px;display:flex;align-items:center;gap:10px;color:var(--accent2);font-weight:600}.new-chat:hover{background:#293820}
+.side-label{color:#78816f;font-size:10px;font-weight:750;letter-spacing:.15em;padding:25px 9px 9px}.history{overflow:auto;flex:1}.chat-item{display:flex;align-items:center;gap:7px;padding:9px 9px;border-radius:9px;color:#c9d0c1;font-size:13px;cursor:pointer}.chat-item:hover,.chat-item.active{background:#242b20;color:white}.chat-item .chat-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.chat-item .delete{opacity:0;border:0;background:transparent;color:var(--muted);padding:2px 5px}.chat-item:hover .delete{opacity:1}
+.side-bottom{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:5px}.side-action{border:0;background:transparent;text-align:left;border-radius:9px;padding:10px;color:#c1c9b9;display:flex;align-items:center;gap:10px;font-size:13px}.side-action:hover{background:#242b20}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px 7px 3px}.avatar{width:31px;height:31px;border-radius:50%;background:#344629;color:var(--accent2);display:grid;place-items:center;font-weight:700}.user-meta{min-width:0}.user-name{font-size:12px;font-weight:650}.user-tier{font-size:10px;color:var(--muted)}
+.main{min-width:0;flex:1;display:flex;flex-direction:column;position:relative}.topbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid rgba(42,51,39,.65)}.top-left{display:flex;align-items:center;gap:12px}.mobile-menu{display:none;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px}.model-pill{font-size:12px;color:#c8d2bd;border:1px solid var(--line);border-radius:20px;padding:6px 10px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#a6d96a;box-shadow:0 0 10px #a6d96a66}
+.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:34px 22px 22px}.welcome{width:min(760px,100%);margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 0 45px}.welcome-mark{width:60px;height:60px;border-radius:19px;border:1px solid #526c3b;background:radial-gradient(circle at 30% 25%,#344b24,#171e12 70%);display:grid;place-items:center;color:var(--accent);font-size:30px;box-shadow:0 12px 55px #9bdc4a12}.eyebrow{margin-top:22px;color:var(--accent);font-size:10px;letter-spacing:.23em;font-weight:750}.welcome h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.04em;margin:12px 0 10px}.welcome p{color:var(--muted);max-width:470px;margin:0;font-size:14px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(620px,100%);margin-top:30px}.suggestion{background:#171c15;border:1px solid var(--line);border-radius:13px;text-align:left;padding:13px 14px;transition:.15s}.suggestion:hover{border-color:#627d45;background:#1d2518}.suggestion strong{display:block;font-size:12px;margin-bottom:3px}.suggestion span{font-size:11px;color:var(--muted)}
+.messages{width:min(760px,100%);display:flex;flex-direction:column;gap:22px;margin:0 auto;padding:12px 0 28px}.message{display:flex;gap:12px;align-items:flex-start}.message.user{justify-content:flex-end}.msg-avatar{width:28px;height:28px;flex-shrink:0;border-radius:9px;background:#26351c;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}.bubble{max-width:min(82%,650px);padding:11px 14px;border-radius:14px;background:#1a2018;border:1px solid #293326;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#293622;border-color:#3d5230}.message-note{font-size:10px;color:#87917e;margin-top:5px}
+.composer-wrap{width:min(760px,100%);margin:0 auto;padding:12px 0 4px}.composer{border:1px solid #3a4632;background:#171c15;border-radius:18px;padding:11px 12px 9px;box-shadow:0 12px 45px #0003}.composer:focus-within{border-color:#668747}.composer textarea{width:100%;resize:none;max-height:170px;min-height:29px;border:0;outline:0;background:transparent;color:var(--text);padding:3px 4px;font-size:14px}.composer textarea::placeholder{color:#7e8976}.composer-bottom{display:flex;align-items:center;justify-content:space-between}.hint{font-size:10px;color:#798472}.send{width:34px;height:34px;border:0;border-radius:11px;background:var(--accent);color:#17200f;font-weight:900;font-size:18px}.send:disabled{opacity:.35;cursor:not-allowed}.disclaimer{text-align:center;color:#6f7968;font-size:10px;padding:10px 0 2px}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.open{display:flex}.modal{width:min(440px,100%);background:#191f16;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.modal h2{font-size:17px;margin:0}.close{border:0;background:#252d21;border-radius:8px;padding:6px 10px}.setting{padding:12px 0;border-top:1px solid var(--line)}.setting b{font-size:13px}.setting p{font-size:11px;color:var(--muted);margin:4px 0 0}.tag{display:inline-block;border:1px solid #405333;border-radius:20px;padding:4px 8px;color:var(--accent2);font-size:10px;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#273321;border:1px solid #536c3e;padding:9px 14px;border-radius:10px;font-size:12px;display:none;z-index:20}.toast.show{display:block}
+@media(max-width:720px){.sidebar{position:fixed;z-index:8;inset:0 auto 0 0;transform:translateX(-100%);box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 14px}.content{padding:20px 15px}.suggestions{grid-template-columns:1fr}.welcome{padding:20px 0}.status{font-size:0}.status .dot{width:8px;height:8px}.composer-wrap{padding-bottom:4px}.messages{gap:17px}.bubble{max-width:88%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">N</div><div><div class="brand-name">NULL AI</div><div class="brand-sub">INTELLIGENCE SYSTEM</div></div></div>
+    <button class="new-chat" id="newChat"><span style="font-size:19px">＋</span> Nova conversa</button>
+    <div class="side-label">SEU ESPAÇO</div>
+    <div class="history" id="history"></div>
+    <div class="side-bottom">
+      <button class="side-action" id="settingsBtn"><span>⚙</span> Configurações</button>
+      <button class="side-action" id="profileBtn"><span>◉</span> Perfil</button>
+      <div class="user-card"><div class="avatar">N</div><div class="user-meta"><div class="user-name">Usuário NULL</div><div class="user-tier">Espaço pessoal</div></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><span class="model-pill">NULL AI <span style="color:var(--accent)">•</span> Assistente</span></div>
+      <div class="status"><span class="dot"></span> Interface pronta</div>
+    </header>
+    <section class="content" id="content">
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark">N</div>
+        <div class="eyebrow">SEU ESPAÇO DE INTELIGÊNCIA</div>
+        <h1>O que vamos criar hoje?</h1>
+        <p>Uma nova perspectiva começa com uma pergunta. Escreva sua mensagem e inicie uma conversa com a NULL AI.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Me ajude a organizar uma ideia de projeto."><strong>✦ Organizar uma ideia</strong><span>Transforme pensamentos em um plano.</span></button>
+          <button class="suggestion" data-prompt="Explique um assunto de forma simples."><strong>⌁ Aprender algo novo</strong><span>Entenda um assunto passo a passo.</span></button>
+          <button class="suggestion" data-prompt="Me ajude a escrever um texto."><strong>✎ Escrever melhor</strong><span>Comece um texto ou refine uma ideia.</span></button>
+          <button class="suggestion" data-prompt="Me ajude com programação."><strong>⌘ Programar</strong><span>Pense, construa e resolva problemas.</span></button>
+        </div>
+      </div>
+      <div class="messages" id="messages" hidden></div>
+      <div class="composer-wrap">
+        <div class="composer"><textarea id="prompt" rows="1" placeholder="Mensagem para a NULL AI..." aria-label="Mensagem"></textarea><div class="composer-bottom"><span class="hint">Enter para enviar · Shift + Enter para quebrar linha</span><button class="send" id="send" aria-label="Enviar" disabled>↑</button></div></div>
+        <div class="disclaimer">A NULL AI ainda está em desenvolvimento. As respostas desta versão são demonstrativas.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Configurações</h2><button class="close" id="closeModal">Fechar</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+let chats = JSON.parse(localStorage.getItem("nullai_chats") || "[]");
+let activeId = null;
+const save = () => localStorage.setItem("nullai_chats", JSON.stringify(chats));
+const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
+function activeChat(){return chats.find(c=>c.id===activeId)}
+function renderHistory(){
+  const root=$("history");root.innerHTML="";
+  if(!chats.length){root.innerHTML='<div style="padding:8px 9px;color:#77816f;font-size:12px">Suas conversas aparecerão aqui.</div>';return}
+  [...chats].reverse().forEach(c=>{
+    const row=document.createElement("div");row.className="chat-item"+(c.id===activeId?" active":"");
+    const title=document.createElement("span");title.className="chat-title";title.textContent=c.title;
+    title.onclick=()=>openChat(c.id);
+    const del=document.createElement("button");del.className="delete";del.textContent="×";del.title="Excluir conversa";del.onclick=e=>{e.stopPropagation();chats=chats.filter(x=>x.id!==c.id);if(activeId===c.id)activeId=null;save();renderHistory();renderChat()};
+    row.append(title,del);root.append(row);
+  });
+}
+function renderChat(){
+  const c=activeChat(),welcome=$("welcome"),messages=$("messages");
+  welcome.hidden=!!c;messages.hidden=!c;messages.innerHTML="";
+  if(c)c.messages.forEach(m=>{
+    const row=document.createElement("div");row.className="message "+m.role;
+    if(m.role==="assistant"){const a=document.createElement("div");a.className="msg-avatar";a.textContent="N";row.append(a)}
+    const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.text;row.append(bubble);
+    messages.append(row);
+  });
+  $("content").scrollTop=$("content").scrollHeight;
+  renderHistory();
+}
+function newChat(){activeId=null;renderChat();$("prompt").focus();$("sidebar").classList.remove("open")}
+function openChat(id){activeId=id;renderChat();$("sidebar").classList.remove("open")}
+function demoReply(text){
+  const t=text.toLowerCase();
+  if(t.includes("program"))return "Posso ajudar com programação! Nesta versão, a conversa ainda está em modo demonstrativo. Quando conectarmos a API, vou poder analisar seu código e explicar soluções.";
+  if(t.includes("ideia")||t.includes("projeto"))return "Vamos estruturar essa ideia. Podemos começar definindo o objetivo, as funções principais e as etapas de desenvolvimento. Esta é uma resposta demonstrativa; a conexão com a IA será adicionada na próxima etapa.";
+  if(t.includes("olá")||t.includes("oi"))return "Olá! Eu sou a NULL AI. Minha interface está pronta para receber a integração com um modelo de inteligência artificial.";
+  return "Recebi sua mensagem. A interface da NULL AI já está funcionando, mas esta resposta é apenas uma demonstração. Na próxima etapa vamos conectar o backend à API da OpenAI para gerar respostas reais.";
+}
+function sendMessage(text){
+  text=(text||$("prompt").value).trim();if(!text)return;
+  if(!activeChat()){const c={id:makeId(),title:text.slice(0,34)+(text.length>34?"…":""),messages:[]};chats.push(c);activeId=c.id}
+  const c=activeChat();c.messages.push({role:"user",text});
+  c.messages.push({role:"assistant",text:demoReply(text)});
+  save();$("prompt").value="";resizeInput();renderChat();
+}
+function resizeInput(){const p=$("prompt");p.style.height="auto";p.style.height=Math.min(p.scrollHeight,170)+"px";$("send").disabled=!p.value.trim()}
+$("newChat").onclick=newChat;
+$("send").onclick=()=>sendMessage();
+$("prompt").addEventListener("input",resizeInput);
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+function showModal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalOverlay").classList.add("open")}
+$("settingsBtn").onclick=()=>showModal("Configurações",'<div class="setting"><b>Aparência</b><p>Tema escuro NULL — identidade visual padrão.</p><span class="tag">ATIVO · ESCURO</span></div><div class="setting"><b>Modelo de inteligência</b><p>A integração com a API da OpenAI será configurada na próxima etapa.</p><span class="tag">AINDA NÃO CONECTADO</span></div><div class="setting"><b>Privacidade</b><p>As conversas desta demonstração ficam salvas somente neste navegador.</p></div>');
+$("profileBtn").onclick=()=>showModal("Perfil",'<div class="setting"><b>Usuário NULL</b><p>Perfil local de demonstração. Ainda não existe cadastro ou login.</p></div><div class="setting"><b>Plano</b><p>Ambiente de desenvolvimento.</p></div>');
+$("closeModal").onclick=()=>$("modalOverlay").classList.remove("open");
+$("modalOverlay").onclick=e=>{if(e.target===$("modalOverlay"))$("modalOverlay").classList.remove("open")};
+renderChat();
+</script>
+</body>
+</html>
